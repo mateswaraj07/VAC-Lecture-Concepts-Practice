@@ -1,0 +1,52 @@
+1. What is Array Mapping?
+Imagine you have 5 boxes.
+Each box contains a number.
+Our array
+10        20          30      40      50
+Index 0  Index 1  Index 2  Index 3  Index 4
+Every element has:
+- An index – its position.
+- A value – the number stored there.
+Array mapping means using the index to access, connect, or transform the corresponding array value.
+
+For now, remember this:
+arr = [10, 20, 30, 40, 50]
+for i in range(len(arr)):
+    print(i, arr[i])
+Here:
+Expression	Meaning
+len(arr)	Total elements
+i	Current index
+arr[i]	Value at that index
+2. What can a question ask?
+Example:
+
+Given an array, increase every element by 5.
+
+Input:
+arr = [10, 20, 30, 40]
+Expected output:
+[15, 25, 35, 45]
+What are we supposed to do?
+
+Visit every element and add 5 to it.
+3. Algorithm (Think before coding)
+1. Create an array.
+2. Start from index 0.
+3. Access the element using arr[i].
+4. Add 5 to that element.
+5. Store the updated value at the same index.
+6. Repeat until the array ends.
+4. Dry Run
+Original array:
+[10, 20, 30, 40]
+Step	i	arr[i]	Operation	Updated array
+1	0	10	10 + 5	[15,20,30,40]
+2	1	20	20 + 5	[15,25,30,40]
+3	2	30	30 + 5	[15,25,35,40]
+4	3	40	40 + 5	[15,25,35,45]
+5. Python Code
+arr = [10, 20, 30, 40]
+for i in range(len(arr)):
+        arr[i] = arr[i] + 5
+print(arr)
