@@ -1,0 +1,73 @@
+Lesson 3: Index Shifting
+1. What is Index Shifting?
+Imagine five students standing in a line:
+10    20    30    40    50
+Now, one new student wants to stand at position 2.
+
+What should happen?
+
+The students standing at position 2 and after it must move one position to the right.
+
+That's called Index Shifting.
+
+In simple words:
+
+Index Shifting means moving array elements from one index to another to make space or fill an empty position.
+
+There are two types:
+1. Right Shifting – Move elements towards the right.
+2. Left Shifting – Move elements towards the left.
+2. What does the question ask us to do?
+Example question:
+
+"Insert 99 at index 2 in the given array."
+
+Input:
+arr = [10, 20, 30, 40, 50]
+Expected output:
+[10, 20, 99, 30, 40, 50]
+Our task:
+- Make space at index 2.
+- Move existing elements to the right.
+- Insert 99 at index 2.
+3. Algorithm (What should we do?)
+1. Create the array.
+2. Decide the index where you want to insert the element.
+3. Add one empty position using append().
+4. Start from the last index.
+5. Move elements one position to the right.
+6. Insert the new element at the required index.
+4. Dry Run
+Original array:
+[10, 20, 30, 40, 50]
+We want to insert 99 at index 2.
+
+Step 1: Add an extra position.
+[10, 20, 30, 40, 50, 0]
+Step 2: Start shifting from the right.
+Step	Operation	Array
+1	arr[5] = arr[4]	[10,20,30,40,50,50]
+2	arr[4] = arr[3]	[10,20,30,40,40,50]
+3	arr[3] = arr[2]	[10,20,30,30,40,50]
+Step 3: Insert 99 at index 2.
+[10, 20, 99, 30, 40, 50]
+Final output
+5. Python Code
+arr = [10, 20, 30, 40, 50]index = 2value = 99arr.append(0)for i in range(len(arr)-1, index, -1):    arr[i] = arr[i-1]arr[index] = valueprint(arr)
+Output:
+[10, 20, 99, 30, 40, 50]
+6. Understand the most important line
+for i in range(len(arr)-1, index, -1):
+Let's break it down.
+
+Suppose the array length is 6.
+range(5, 2, -1)
+Python produces:
+5, 4, 3
+Why?
+- Start at index 5.
+- Move backwards.
+- Stop before index 2.
+Why backwards?
+
+Because if we shift forwards, we might overwrite elements that we still need to move.
