@@ -4,6 +4,9 @@ print("Address of a:", address1)
 a+=" World"
 address2=id(a)
 print("Address of a after modification:", address2)
+c="Hello"
+address3=id(c)
+print("Address of c:", address3)
 
 '''
 This Modification of the string variable 'a' creates a new string object in memory, 
